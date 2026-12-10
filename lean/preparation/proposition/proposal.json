@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G=(V,E)$ be a finite simple graph.",
+      "id": "simple-graph",
+      "lean_fragment": "  ∃ c : ℕ, ∀ (n m : ℕ) (edges : Fin m → Finset (Fin n)),\n    Function.Injective edges → (∀ e, (edges e).card = 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An edge is isolated if it shares no endpoint with another edge.",
+      "id": "no-isolated-edge",
+      "lean_fragment": "/-- Every edge shares a vertex with some other edge. -/\ndef AnholcerPlay.NoIsolatedEdges {n m : ℕ} (edges : Fin m → Finset (Fin n)) : Prop :=\n  ∀ e, ∃ v ∈ edges e, ∃ d, d ≠ e ∧ v ∈ edges d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a field $F$, take a position with a palette $A\\subseteq F$, a partial edge weighting $w:E_0\\to F$ for $E_0\\subseteq E$, and an allowance $f:E\\setminus E_0\\to\\mathbb{N}\\cup\\{0\\}$.",
+      "id": "position",
+      "lean_fragment": "/-- Definition 23. An unassigned edge has weight none and carries an allowance. -/\ninductive AnholcerPlay.Game {F : Type*} [Field F] {n m : ℕ}\n    (edges : Fin m → Finset (Fin n)) :\n    (Fin m → ℕ) → Set F → (Fin m → Option F) → Prop where\n  | terminal (f : Fin m → ℕ) (A : Set F) (w : Fin m → Option F)\n      (hA : A.Nonempty) (hassigned : ∀ e, w e ≠ none)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A position is $(f,A)$-unbalanceable if $A\\ne\\varnothing$, every $e\\in E\\setminus E_0$ has $f(e)>0$, and the following rule holds.",
+      "id": "position-admissibility",
+      "lean_fragment": "  | move (f : Fin m → ℕ) (A : Set F) (w : Fin m → Option F)\n      (hA : A.Nonempty) (hunassigned : ∃ e, w e = none)\n      (hpositive : ∀ e, w e = none → 0 < f e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $E_0=E$, then for every adjacent pair $v,v'$ we have $\\sum_{e\\ni v}w(e)\\ne\\sum_{e\\ni v'}w(e)$.",
+      "id": "terminal-sums",
+      "lean_fragment": "  | terminal (f : Fin m → ℕ) (A : Set F) (w : Fin m → Option F)\n      (hA : A.Nonempty) (hassigned : ∀ e, w e ≠ none)\n      (hproper : ∀ v u : Fin n, v ≠ u → (∃ e, v ∈ edges e ∧ u ∈ edges e) →\n        AnholcerPlay.vertexSum edges w v ≠ AnholcerPlay.vertexSum edges w u) :\n      AnholcerPlay.Game edges f A w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $E_0\\subsetneq E$, then for every nonempty $X\\subseteq E\\setminus E_0$ and every $a\\in A$, there is a subset $X'\\subseteq X$ such that the new position is $(f',A\\setminus\\{a\\})$-unbalanceable.",
+      "id": "move-response",
+      "lean_fragment": "      (respond : (X : Finset (Fin m)) → F → {Y : Finset (Fin m) // Y ⊆ X})\n      (hmove : ∀ (X : Finset (Fin m)), X.Nonempty →\n        (∀ e ∈ X, w e = none) → ∀ a ∈ A,\n          AnholcerPlay.Game edges\n            (fun e => if e ∈ X then f e - 1 else f e)\n            (A \\ {a})\n            (fun e => if e ∈ (respond X a).val then some a else w e)) :",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weighting $w':E_0\\cup X'\\to F$ keeps $w$ on $E_0$ and gives every edge in $X'$ weight $a$.",
+      "id": "move-weighting",
+      "lean_fragment": "            (A \\ {a})\n            (fun e => if e ∈ (respond X a).val then some a else w e)) :",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On $E\\setminus(E_0\\cup X')$ the allowance is $f'(e)=f(e)-1$ for $e\\in X$ and $f'(e)=f(e)$ otherwise.",
+      "id": "move-allowance",
+      "lean_fragment": "          AnholcerPlay.Game edges\n            (fun e => if e ∈ X then f e - 1 else f e)\n            (A \\ {a})\n            (fun e => if e ∈ (respond X a).val then some a else w e)) :",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph is $f$-unbalanceable over $F$ if for every infinite $A\\subseteq F$, the position with empty weighting is $(f,A)$-unbalanceable.",
+      "id": "infinite-palette",
+      "lean_fragment": "/-- Definition 24. Start with all edges unassigned for every infinite palette. -/\ndef AnholcerPlay.FUnbalanceable {F : Type*} [Field F] {n m : ℕ}\n    (edges : Fin m → Finset (Fin n)) (f : Fin m → ℕ) : Prop :=\n  ∀ A : Set F, A.Infinite → AnholcerPlay.Game edges f A (fun _ => none)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture 29 asserts that there exists one constant $c\\in\\mathbb{N}\\cup\\{0\\}$ such that for every finite simple graph $G$ without isolated edges and every field $F$, the graph is $f$-unbalanceable for $f(e)=c$ on every edge $e\\in E$.",
+      "id": "universal-allowance",
+      "lean_fragment": "/-- Distinct two-element endpoint sets enumerate the edges of any finite simple graph.\nConjecture 29 quantifies over one allowance before all graph and field choices. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℕ, ∀ (n m : ℕ) (edges : Fin m → Finset (Fin n)),\n    Function.Injective edges → (∀ e, (edges e).card = 2) →\n    AnholcerPlay.NoIsolatedEdges edges →\n    ∀ (F : Type) [Field F], AnholcerPlay.FUnbalanceable (F := F) edges (fun _ => c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e8b7d8ed6a6ccc25b0f349adbb83bc9f2e005960",
+  "reading": {
+    "en": {
+      "contribution": "The target registers Conjecture 29 with Definitions 23–24 and places the existence of a single natural allowance before the graph, field and infinite palette choices.",
+      "credit": "Marcin Anholcer and his eight coauthors pose Conjecture 29 in Section 5 of arXiv:2501.00157v2. Keusch and Zhu are credited for the ordinary problem and the five-weight list bound. The archived TrureTuring refutation covers the hypergraph-polynomial conjectures 4 and 28.",
+      "motivation": "The playable version asks whether a single per-edge allowance suffices in an online weighting game, where the offered edges and the available weight are revealed one round at a time.",
+      "statement": "Let $G=(V,E)$ be a finite simple graph. An edge is isolated if it shares no endpoint with another edge. For a field $F$, take a position with a palette $A\\subseteq F$, a partial edge weighting $w:E_0\\to F$ for $E_0\\subseteq E$, and an allowance $f:E\\setminus E_0\\to\\mathbb{N}\\cup\\{0\\}$.\n\nA position is $(f,A)$-unbalanceable if $A\\ne\\varnothing$, every $e\\in E\\setminus E_0$ has $f(e)>0$, and the following rule holds.\n\n- If $E_0=E$, then for every adjacent pair $v,v'$ we have $\\sum_{e\\ni v}w(e)\\ne\\sum_{e\\ni v'}w(e)$.\n- If $E_0\\subsetneq E$, then for every nonempty $X\\subseteq E\\setminus E_0$ and every $a\\in A$, there is a subset $X'\\subseteq X$ such that the new position is $(f',A\\setminus\\{a\\})$-unbalanceable. The weighting $w':E_0\\cup X'\\to F$ keeps $w$ on $E_0$ and gives every edge in $X'$ weight $a$. On $E\\setminus(E_0\\cup X')$ the allowance is $f'(e)=f(e)-1$ for $e\\in X$ and $f'(e)=f(e)$ otherwise.\n\nThe graph is $f$-unbalanceable over $F$ if for every infinite $A\\subseteq F$, the position with empty weighting is $(f,A)$-unbalanceable.\n\nConjecture 29 asserts that there exists one constant $c\\in\\mathbb{N}\\cup\\{0\\}$ such that for every finite simple graph $G$ without isolated edges and every field $F$, the graph is $f$-unbalanceable for $f(e)=c$ on every edge $e\\in E$.\n\nConjecture 25 asks for $c=3$ in the same game. The paper cites Keusch's solution of the ordinary 1-2-3 Conjecture and Zhu's five-weight bound for its list version. The fixed TrureTuring refutation concerns Conjectures 4 and 28 on hypergraph polynomials. The supplied evidence leaves the universal allowance in Conjecture 29 open.",
+      "title": "Anholcer et al.’s Conjecture 29 on a universal bound for the playable 1-2-3 game"
+    },
+    "zh": {
+      "contribution": "按论文定义 23–24 登记猜想 29，把同一个自然数配额的存在量词放在图、域和初始无限可用值集合的全称量词之前。",
+      "credit": "猜想 29 由 Marcin Anholcer 等九位论文作者在 arXiv:2501.00157v2 第 5 节提出。Keusch 解决普通版本，Zhu 给出列表五权值界。TrureTuring 的固定否证针对超图多项式猜想 4 和 28。",
+      "motivation": "在线边权游戏每轮才揭示本轮点选的边和可用权值。猜想问是否一个统一的逐边配额就足以使相邻顶点的最终边权和不同。",
+      "statement": "设 $G=(V,E)$ 为有限简单图。若一条边与任何其他边都没有公共端点，则称它为孤立边。给定域 $F$，考虑可用值集合为 $A\\subseteq F$ 的游戏局面，其部分边权为 $w:E_0\\to F$，其中 $E_0\\subseteq E$，配额函数为 $f:E\\setminus E_0\\to\\mathbb{N}\\cup\\{0\\}$。\n\n称局面是 $(f,A)$-不平衡可达的，若 $A\\ne\\varnothing$，每条 $e\\in E\\setminus E_0$ 都满足 $f(e)>0$，且下述相应规则成立。\n\n- 若 $E_0=E$，则对每对相邻顶点 $v,v'$，有 $\\sum_{e\\ni v}w(e)\\ne\\sum_{e\\ni v'}w(e)$。\n- 若 $E_0\\subsetneq E$，则对每个非空集合 $X\\subseteq E\\setminus E_0$ 及每个 $a\\in A$，存在子集 $X'\\subseteq X$，使新局面是 $(f',A\\setminus\\{a\\})$-不平衡可达的。新边权 $w':E_0\\cup X'\\to F$ 保留 $w$ 在 $E_0$ 上的值，并给 $X'$ 的每条边赋值 $a$。在 $E\\setminus(E_0\\cup X')$ 上，配额 $f'(e)=f(e)-1$ 适用于 $e\\in X$，其余边的配额满足 $f'(e)=f(e)$。\n\n图在 $f$ 下关于域 $F$ 的不平衡可达性是指，对每个无限集合 $A\\subseteq F$，空边权局面都是 $(f,A)$-不平衡可达的。\n\n猜想 29 断言，存在一个普适常数 $c\\in\\mathbb{N}\\cup\\{0\\}$，使得对每个没有孤立边的有限简单图 $G$ 和每个域 $F$，该图都是 $f$-不平衡可达的，其中 $f(e)=c$ 对每条边 $e\\in E$ 成立。\n\n猜想 25 在同一游戏中要求 $c=3$。论文引用了 Keusch 对普通 1-2-3 猜想的解答，以及 Zhu 对其列表版本给出的五权值上界。TrureTuring 的固定否证针对超图多项式的猜想 4 和 28。所给证据尚未确定猜想 29 的普适配额是否存在。",
+      "title": "Anholcer 等关于可玩 1-2-3 游戏普适界的猜想 29"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-022920-8161-AnholcerConjecture29UniformPlayable123Bound",
+  "review_scope": {
+    "boundary_cases": "The target includes edgeless and disconnected graphs, isolated vertices, zero candidate allowance and arbitrary fields. Finite fields admit no infinite starting palette.",
+    "correspondence": {
+      "conclusion": "There exists one natural allowance c such that every eligible graph is f-unbalanceable over every field when every edge receives initial allowance c.",
+      "correspondence": "Finite endpoint supports and Option-valued weights encode the graph and partial assignments. The two Game constructors implement the terminal and recursive rules with the original adversarial move order.",
+      "definitions": "Section 4, Definitions 23–24, supplies the partial weighting, admissible moves, terminal sums and universal quantification over infinite palettes.",
+      "hypotheses": "Graphs are finite simple graphs without isolated edges. Isolated vertices are allowed. Each playable initial palette is an infinite subset of the chosen field.",
+      "reviewer": "site-review-zZUa2_8JsWSCpTbrZerfZeSLbuKMa8SyfCVekPYBXV8",
+      "scope": "This is the existence variant in Conjecture 29. Conjecture 25 fixes c at three, and Conjectures 4 and 28 concern hypergraph polynomials.",
+      "source_statement": "The corrected revision-2 source coordinate preserves Section 5, Conjecture 29, printed and PDF page 19, and the preceding constant-bound sentence. The shared auxiliary citation now points to the declaration at #L168."
+    },
+    "dependencies": "The frozen Lean input imports Mathlib and defines its own graph and game predicates. The cited literature gives mathematical context and attribution.",
+    "domains": "Fin n and Fin m model finite vertices and edges. The weighting values belong to the chosen field, and allowances are natural numbers.",
+    "nonvacuity": "Two adjacent edges on a three-vertex path over ℚ give a permitted nonempty graph and an infinite initial palette.",
+    "preparer": "site-publication-e8b7d8ed6a6ccc25b0f349adbb83bc9f2e005960",
+    "reviewer": "site-review-zZUa2_8JsWSCpTbrZerfZeSLbuKMa8SyfCVekPYBXV8",
+    "source_sha256": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b",
+    "target_digest": "8a67a99e70cdca5f892e894ba7830d11c31183a5996625ccdfbba49be07ba0aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Bartłomiej Bosek",
+      "Grzegorz Gutowski",
+      "Michał Lasoń",
+      "Jakub Przybyło",
+      "Oriol Serra",
+      "Michał Tuczyński",
+      "Lluís Vena",
+      "Mariusz Zając"
+    ],
+    "locator": "arXiv:2501.00157v2, Section 5, Conjecture 29, printed and PDF p. 19. See Section 4, Definitions 23–24, pp. 17–18.",
+    "path": "README.md",
+    "prior_credit": "The nine paper authors posed Conjecture 29. They cite Keusch for the ordinary 1-2-3 Conjecture and Zhu for the five-weight list bound. The cited TrureTuring declaration gives a counterexample to the hypergraph-polynomial bounds in Conjectures 4 and 28.",
+    "revision": "e8b7d8ed6a6ccc25b0f349adbb83bc9f2e005960",
+    "sha256": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b"
+  },
+  "source_digest": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b",
+  "sources": {
+    "README.md": {
+      "sha256": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Every edge shares a vertex with some other edge. -/\ndef AnholcerPlay.NoIsolatedEdges {n m : ℕ} (edges : Fin m → Finset (Fin n)) : Prop :=\n  ∀ e, ∃ v ∈ edges e, ∃ d, d ≠ e ∧ v ∈ edges d\n\n/-- The sum of assigned edge weights incident with a vertex. -/\ndef AnholcerPlay.vertexSum {F : Type*} [Field F] {n m : ℕ}\n    (edges : Fin m → Finset (Fin n)) (w : Fin m → Option F) (v : Fin n) : F :=\n  (Finset.univ.filter fun e => v ∈ edges e).sum fun e => (w e).getD 0\n\n/-- Definition 23. An unassigned edge has weight none and carries an allowance. -/\ninductive AnholcerPlay.Game {F : Type*} [Field F] {n m : ℕ}\n    (edges : Fin m → Finset (Fin n)) :\n    (Fin m → ℕ) → Set F → (Fin m → Option F) → Prop where\n  | terminal (f : Fin m → ℕ) (A : Set F) (w : Fin m → Option F)\n      (hA : A.Nonempty) (hassigned : ∀ e, w e ≠ none)\n      (hproper : ∀ v u : Fin n, v ≠ u → (∃ e, v ∈ edges e ∧ u ∈ edges e) →\n        AnholcerPlay.vertexSum edges w v ≠ AnholcerPlay.vertexSum edges w u) :\n      AnholcerPlay.Game edges f A w\n  | move (f : Fin m → ℕ) (A : Set F) (w : Fin m → Option F)\n      (hA : A.Nonempty) (hunassigned : ∃ e, w e = none)\n      (hpositive : ∀ e, w e = none → 0 < f e)\n      (respond : (X : Finset (Fin m)) → F → {Y : Finset (Fin m) // Y ⊆ X})\n      (hmove : ∀ (X : Finset (Fin m)), X.Nonempty →\n        (∀ e ∈ X, w e = none) → ∀ a ∈ A,\n          AnholcerPlay.Game edges\n            (fun e => if e ∈ X then f e - 1 else f e)\n            (A \\ {a})\n            (fun e => if e ∈ (respond X a).val then some a else w e)) :\n      AnholcerPlay.Game edges f A w\n\n/-- Definition 24. Start with all edges unassigned for every infinite palette. -/\ndef AnholcerPlay.FUnbalanceable {F : Type*} [Field F] {n m : ℕ}\n    (edges : Fin m → Finset (Fin n)) (f : Fin m → ℕ) : Prop :=\n  ∀ A : Set F, A.Infinite → AnholcerPlay.Game edges f A (fun _ => none)\n\n/-- Distinct two-element endpoint sets enumerate the edges of any finite simple graph.\nConjecture 29 quantifies over one allowance before all graph and field choices. -/\ndef wishpool_target_prop : Prop :=\n  ∃ c : ℕ, ∀ (n m : ℕ) (edges : Fin m → Finset (Fin n)),\n    Function.Injective edges → (∀ e, (edges e).card = 2) →\n    AnholcerPlay.NoIsolatedEdges edges →\n    ∀ (F : Type) [Field F], AnholcerPlay.FUnbalanceable (F := F) edges (fun _ => c)\n",
+    "state": "preparing",
+    "target_digest": "8a67a99e70cdca5f892e894ba7830d11c31183a5996625ccdfbba49be07ba0aa"
+  },
+  "target_id": "proposition"
+}
