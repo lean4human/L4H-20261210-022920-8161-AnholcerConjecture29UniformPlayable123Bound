@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The value m = 0 describes the edgeless graph. The vertex enumeration also represents isolated vertices and disconnected graphs.",
+      "clause": "simple-graph",
+      "conclusion": "The conclusion applies to each finite simple graph satisfying the subsequent no-isolated-edge condition.",
+      "definitions": "The vertex set is Fin n and the edge indices are Fin m. Two-element endpoint sets encode unordered edges, and injectivity encodes distinct edges.",
+      "dependencies": "Fin, Finset.card and Function.Injective express the finite graph data in the Mathlib input.",
+      "hypotheses": "Each edge has precisely two distinct endpoints and no edge is repeated. Finite enumeration represents the finite graph convention in the application.",
+      "nonvacuity": "A three-vertex path has two distinct two-element endpoint sets and both edges pass the next premise.",
+      "quantifiers": "After the common c is chosen, every n, m and indexed endpoint family is quantified, with the graph conditions used as antecedents.",
+      "scope_and_credit": "The finite simple graph scope is the ordinary 1-2-3 graph convention used in the paper’s graph application in Sections 4–5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex is permitted. The edge predicate holds vacuously when the edge index set is empty.",
+      "clause": "no-isolated-edge",
+      "conclusion": "Every edge must meet a distinct edge, which excludes a component consisting of a single edge.",
+      "definitions": "NoIsolatedEdges expresses edge incidence by membership in the endpoint finset and another edge by d ≠ e.",
+      "dependencies": "The condition only uses endpoint membership and index inequality. The target separately supplies the cardinality and injectivity premises.",
+      "hypotheses": "The main target requires NoIsolatedEdges alongside the finite simple graph assumptions.",
+      "nonvacuity": "A path of two edges satisfies the predicate at the shared middle vertex, while a single edge fails it.",
+      "quantifiers": "For every edge e there exist an endpoint v of e and another edge d on the same endpoint v.",
+      "scope_and_credit": "The exclusion is the no-isolated-edge hypothesis in Anholcer et al.’s Conjectures 25 and 29.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The option representation includes empty and complete weightings. A total allowance can carry ignored values on already weighted edges.",
+      "clause": "position",
+      "conclusion": "The three indices of Game represent the paper’s data f, A and w for the pair (G, w).",
+      "definitions": "The support of the option-valued assignment is E₀. Some values encode the partial field weighting and none encodes the edges whose allowances matter.",
+      "dependencies": "The input uses Option, Set, Nat and Mathlib’s Field typeclass for the position data.",
+      "hypotheses": "The palette is a set of field elements and the allowance on unassigned edges takes natural values, including zero before the positivity check.",
+      "nonvacuity": "Over the rationals an infinite palette and an empty weighting produce the initial position used by Definition 24.",
+      "quantifiers": "A game position is indexed by an allowance, a palette and an option-valued edge assignment over the chosen field.",
+      "scope_and_credit": "This clause encodes the input of Definition 23, which introduces field-valued partial edge weightings.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An unassigned edge with allowance zero rules out a move proof. Once all edges are weighted the positivity premise is vacuous.",
+      "clause": "position-admissibility",
+      "conclusion": "Every nonterminal position in Game meets both of Definition 23’s initial admissibility requirements.",
+      "definitions": "A.Nonempty implements the palette condition. The hpositive argument restricts positivity to edges carrying none.",
+      "dependencies": "This check only needs Set.Nonempty, equality on Option values and the strict order on natural allowances.",
+      "hypotheses": "The move constructor additionally requires at least one unassigned edge. Terminal positions keep the palette premise as shown on line 17.",
+      "nonvacuity": "A positive constant allowance and an infinite palette satisfy these admissibility conditions at the empty weighting.",
+      "quantifiers": "The palette must be nonempty and each edge e with w e = none must have strictly positive f e.",
+      "scope_and_credit": "The nonempty palette and positivity criteria are the first two bullets of Definition 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex contributes an empty sum and belongs to no adjacency test. In an edgeless graph all comparison premises are empty.",
+      "clause": "terminal-sums",
+      "conclusion": "The final field-valued edge weighting induces unequal incident-edge sums at every adjacent pair.",
+      "definitions": "The terminal constructor has a fully assigned weighting. vertexSum filters the finite edge indices by endpoint membership and sums their assigned field weights.",
+      "dependencies": "The vertexSum definition is on lines 8–10. At this constructor every Option.getD returns the assigned value.",
+      "hypotheses": "The palette is nonempty, and for every edge the weighting differs from none. The pair of vertices must be adjacent.",
+      "nonvacuity": "For a path of two edges, comparing an endpoint with its neighbor imposes a genuine condition on the weight of the other edge.",
+      "quantifiers": "For every pair of distinct vertices joined by a common edge, the corresponding field sums are required to differ.",
+      "scope_and_credit": "Definition 23 uses the proper incident-sum condition of the ordinary 1-2-3 problem as the game’s terminal test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Y may be empty. For invalid X or a the total response can use the empty subset, since hmove only tests legal offers.",
+      "clause": "move-response",
+      "conclusion": "The response may depend on both X and a. The successor is in Game after the update and removal of a.",
+      "definitions": "The subtype returned by respond certifies Y ⊆ X. A family of choices gives the constructor from the pointwise exists clause, using classical choice when needed.",
+      "dependencies": "Finset represents subsets of finite edge indices. Classical choice relates the source’s pointwise replies to a single response function.",
+      "hypotheses": "The position has an unassigned edge, X has at least one element, each offered edge is unassigned and a belongs to the palette.",
+      "nonvacuity": "When there is an unassigned edge and a nonempty palette, a singleton X together with any a from A is a legal offer.",
+      "quantifiers": "For every nonempty X entirely among unassigned edges and each a in A, the response provides a subset Y of X with a recursively winning successor.",
+      "scope_and_credit": "Definition 23 requires success after every legal offer with a reply available after the offer is known.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the empty response the support and all weights stay as before, and the offered value is still removed from the palette.",
+      "clause": "move-weighting",
+      "conclusion": "The successor support is E₀ ∪ X′ with the old weights on E₀ and weight a on every newly assigned edge.",
+      "definitions": "Assignment to some a replaces none for edges in the response subset, while w e is preserved for every other edge.",
+      "dependencies": "The if expression updates the Option-valued weighting. Set difference with a singleton implements deletion of the round’s value.",
+      "hypotheses": "The response subset lies inside X, and every edge of X was unassigned before the round.",
+      "nonvacuity": "When the response is nonempty, each of its edge indices becomes assigned a field value for the first time.",
+      "quantifiers": "At every edge index, the successor weighting checks membership in the fixed response subset for the current offer.",
+      "scope_and_credit": "The wording and the Lean update implement the successor palette and the weighting rule in Definition 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edge with remaining allowance one reaches zero if offered and left unassigned. Such a successor cannot be winning with that edge unassigned.",
+      "clause": "move-allowance",
+      "conclusion": "On E ∖ (E₀ ∪ X′) an offered edge loses one unit, and an unoffered edge keeps its allowance.",
+      "definitions": "The if expression subtracts one exactly at edges in X and retains f e on other edges. On the successor support the allowance is ignored.",
+      "dependencies": "Natural subtraction on a positive value and the restriction to none explain why the total representation gives the recursive rule in the paper.",
+      "hypotheses": "All offered edges were unassigned and had positive allowances. Therefore subtraction on natural numbers is ordinary subtraction here.",
+      "nonvacuity": "A legal nonempty X causes strict decrease of the total allowance on unassigned edges by spending a unit or removing a positive allowance when assigning an edge.",
+      "quantifiers": "The successor allowance formula applies at every edge index, and its relevant domain consists of all edges still unassigned.",
+      "scope_and_credit": "Definition 23 specifies this update on the remaining domain and justifies the recursion by decreasing the position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite field has no infinite palette, so its instance of the definition is vacuous. Infinite palettes stay infinite after finitely many single deletions.",
+      "clause": "infinite-palette",
+      "conclusion": "Winning from the empty weighting is required for every available infinite starting palette.",
+      "definitions": "FUnbalanceable uses Set.Infinite and the constant function fun _ => none to represent the empty weighting.",
+      "dependencies": "The Lean definition uses Set.Infinite and the Game predicate encoding the two branches of Definition 23.",
+      "hypotheses": "The field is fixed at this definition, and the palette is an arbitrary infinite subset of it.",
+      "nonvacuity": "For the rational field the full palette is infinite, and the definition also tests its infinite proper subsets.",
+      "quantifiers": "For every A : Set F, infinitude of A implies the Game predicate starting with each edge unassigned.",
+      "scope_and_credit": "This is Definition 24 on printed and PDF page 18. Its quantification is over arbitrary infinite sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included in the candidate type. It cannot serve a nonempty permitted graph in an infinite field because the initial unassigned allowances must be positive.",
+      "clause": "universal-allowance",
+      "conclusion": "The proposition is the existence of one allowance that suffices for the entire online game in the stated graph and field domain.",
+      "definitions": "The allowance is fun _ => c. Graph data encode finite simple graphs, and FUnbalanceable supplies Definition 24.",
+      "dependencies": "The target uses the game definitions and Mathlib. Its existence claim makes no use of an external theorem or a counterexample.",
+      "hypotheses": "The graph has no isolated edges and the carrier has a field instance. The statement assumes no field characteristic, connectivity or degree bound.",
+      "nonvacuity": "Taking a two-edge path over the rationals gives a graph and infinite palette that satisfy the antecedents and invoke the move condition.",
+      "quantifiers": "The existential c : ℕ precedes every graph, every field and, through FUnbalanceable, every infinite initial palette.",
+      "scope_and_credit": "Section 5 introduces the conjecture as a constant bound for the online version and as a relaxation of the fixed-three Conjecture 25. The surrounding paragraph supplies the uniform reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4b4deb6b710d94cea2e3df39f49610a0689d8eb6031a9340341f2c57d1ebef4",
+  "repository": "lean4human/L4H-20261210-022920-8161-AnholcerConjecture29UniformPlayable123Bound",
+  "reviewer_operation": "site-review-zZUa2_8JsWSCpTbrZerfZeSLbuKMa8SyfCVekPYBXV8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The revision-2 frozen bilingual statement covers all data and conditions of Definition 23, including nonempty palettes, positive allowances on unassigned edges, terminal adjacent sums, universal legal offers, dependent subset replies and the three successor updates. Definition 24 resets the weighting for every infinite palette. Conjecture 29 adds a single c across graphs and fields, as explained by the constant-bound introduction on page 19. The adjacent fixed-three conjecture and the cited polynomial and list results provide context. The corrected shared TrureTuring citation is anchored at #L168. Each clause is anchored in the frozen README and Target.lean, and the accepted English and Chinese statements carry the same mathematical content.",
+  "source_digest": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b",
+  "target_id": "proposition"
+}

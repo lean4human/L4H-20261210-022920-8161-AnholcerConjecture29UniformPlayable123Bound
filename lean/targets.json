@@ -24,6 +24,30 @@
           "value": "若猜想成立，在线边权游戏中每条边在必须获赋权值前可被点选的次数将有一个统一上界，适用于所有没有孤立边的有限简单图。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes edgeless and disconnected graphs, isolated vertices, zero candidate allowance and arbitrary fields. Finite fields admit no infinite starting palette.",
+        "correspondence": {
+          "conclusion": "There exists one natural allowance c such that every eligible graph is f-unbalanceable over every field when every edge receives initial allowance c.",
+          "correspondence": "Finite endpoint supports and Option-valued weights encode the graph and partial assignments. The two Game constructors implement the terminal and recursive rules with the original adversarial move order.",
+          "definitions": "Section 4, Definitions 23–24, supplies the partial weighting, admissible moves, terminal sums and universal quantification over infinite palettes.",
+          "hypotheses": "Graphs are finite simple graphs without isolated edges. Isolated vertices are allowed. Each playable initial palette is an infinite subset of the chosen field.",
+          "reviewer": "site-review-zZUa2_8JsWSCpTbrZerfZeSLbuKMa8SyfCVekPYBXV8",
+          "scope": "This is the existence variant in Conjecture 29. Conjecture 25 fixes c at three, and Conjectures 4 and 28 concern hypergraph polynomials.",
+          "source_statement": "The corrected revision-2 source coordinate preserves Section 5, Conjecture 29, printed and PDF page 19, and the preceding constant-bound sentence. The shared auxiliary citation now points to the declaration at #L168."
+        },
+        "dependencies": "The frozen Lean input imports Mathlib and defines its own graph and game predicates. The cited literature gives mathematical context and attribution.",
+        "domains": "Fin n and Fin m model finite vertices and edges. The weighting values belong to the chosen field, and allowances are natural numbers.",
+        "evidence": {
+          "audit_sha256": "0b391397944cac93b5d4c12dbd152c086bc452f9cf4014d92c2ef6cdfe114518",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4b4deb6b710d94cea2e3df39f49610a0689d8eb6031a9340341f2c57d1ebef4"
+        },
+        "nonvacuity": "Two adjacent edges on a three-vertex path over ℚ give a permitted nonempty graph and an infinite initial palette.",
+        "preparer": "site-publication-e8b7d8ed6a6ccc25b0f349adbb83bc9f2e005960",
+        "reviewer": "site-review-zZUa2_8JsWSCpTbrZerfZeSLbuKMa8SyfCVekPYBXV8",
+        "source_sha256": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b",
+        "target_digest": "8a67a99e70cdca5f892e894ba7830d11c31183a5996625ccdfbba49be07ba0aa"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -42,7 +66,7 @@
         "revision": "e8b7d8ed6a6ccc25b0f349adbb83bc9f2e005960",
         "sha256": "071e44b965e885ab0b547caacefe62fb1900e72dad7a6b034e6513d2c878f80b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a67a99e70cdca5f892e894ba7830d11c31183a5996625ccdfbba49be07ba0aa"
     }
   }
