@@ -1,0 +1,140 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={No universal allowance for playable edge weightings over fields},pdfauthor={Haobo Ma; The Omega Institute},pdfsubject={Online edge weighting; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{No universal allowance for playable edge weightings over fields}
+\author{Haobo Ma\\\small \href{https://orcid.org/0009-0008-4944-977X}{ORCID 0009-0008-4944-977X}
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+No single finite edge allowance works for every graph and field in
+the playable edge-weighting game of Anholcer et al. For any proposed
+allowance, we choose a complete graph and force all assigned weights
+into a finite prime field inside an infinite field. Lean 4 verifies
+the negation of the frozen uniform formulation. A separate argument
+gives a graph-dependent allowance over every field.
+\end{abstract}
+\section{Introduction}
+Anholcer et al.\ define an online edge-weighting game over a field \(F\)
+\cite[Definitions 23--24]{anholcer}. The initial palette is an infinite
+subset of \(F\). In each move, the first player marks a nonempty set of
+unweighted edges and offers a palette element. The second player can give
+that weight to any subset of the marked edges. The offered element is
+removed from the palette. Each marked edge left unweighted loses one unit
+of its allowance. Every unweighted edge must have positive allowance.
+A completed weighting wins when the incident weight sums of adjacent
+vertices are distinct.
+
+Section 5 of the source asks for a constant bound before stating
+Conjecture 29. We distinguish an allowance chosen once for all graphs
+from one chosen after the graph is fixed. The first theorem answers the
+former reading, which is the one frozen in the Lean target.
+
+\section{Main result}
+
+\begin{theorem}
+For every natural number \(c\), there are a finite simple graph without
+isolated edges, an infinite field and an infinite starting palette
+for which the initial allowance \(c\) does not guarantee a win.
+\end{theorem}
+
+\begin{proof}
+Choose a prime \(p\) with \(p\geq c\) and use the complete graph
+\(K_{p+1}\) over \(\mathbb F_p(t)\). The graph has at least three
+vertices, so it has no isolated edge. The field is infinite, as seen
+from the powers of \(t\), and we take the entire field as the palette.
+When \(c=0\), the initial position already violates the positive
+allowance requirement. Otherwise, mark all unweighted edges in every
+move until they are all weighted, and offer \(c\) distinct members of
+the prime subfield in succession. Each selected value is still
+available when offered. Any edge left unweighted after \(c\) moves
+has allowance zero. Any earlier or final completion uses only
+prime-subfield weights. Every incident sum is therefore in
+\(\mathbb F_p\), but \(K_{p+1}\) requires \(p+1\) distinct sums.
+\end{proof}
+
+\section{Allowances depending on the graph}
+
+\begin{proposition}
+For a nonempty finite simple graph with no isolated edges, initial
+allowance \(d(u)+d(v)-1\) on the edge \(uv\) suffices over every
+field, where \(d\) is vertex degree.
+\end{proposition}
+
+\begin{proof}
+Maintain a nonzero difference for each adjacent pair whose incident
+sum difference is already determined. For the endpoints of an edge
+this difference involves precisely the symmetric difference of
+their incident edge sets, and initially that set is nonempty by
+the absence of isolated edges.
+
+Within each marking move, consider the marked edges in any order.
+Assign the offered value unless doing so fixes an adjacent-pair
+difference at zero. For an edge \(uv\), a refusal is caused by a pair
+with \(uv\) as its last unassigned edge in the difference. Once that
+pair can cause a refusal, the other terms of its difference are fixed,
+so a single field value is forbidden for \(uv\) by that pair. Different
+rounds offer different values. Each such pair can therefore account
+for at most one refusal for this edge. The possible pairs are the
+edges incident with exactly one of \(u,v\), of which there are
+\(d(u)+d(v)-2\). The given allowance stays positive while \(uv\)
+remains unweighted. Every move either fixes a marked edge or
+decreases at least one remaining allowance. Since the graph and all
+allowances are finite, the play terminates with all differences
+nonzero.
+\end{proof}
+
+A uniform allowance \(2\Delta-1\) thus works on a class of graphs
+of maximum degree at most \(\Delta\) for \(\Delta\geq1\).
+This proposition is a written result here. The Lean check covers
+the uniform-bound negation.
+
+\section*{Contributions and verification}
+Haobo Ma used Codex (GPT-6) through Lean4Human to obtain the finite-field
+counterexample and its Lean verification. Through its research workflow,
+The Omega Institute, a project of ChronoAI Pte. Ltd. in Singapore,
+contributed the obstruction, the graph-dependent bound, and the formal
+disproof. Codex selected the topic, checked the original statement, developed
+and checked the mathematics, and wrote this note using Lean4Human Agent
+Skills 2.22.3. The authors are responsible for the accuracy of the note
+and its credits. Please report corrections through the linked topic PR.
+ElonSG is the submitting GitHub account. The exact negation was built in the
+topic's Lean 4.35.0 environment with its pinned Mathlib. See the \href{https://github.com/lean4human/L4H-20261210-022920-8161-AnholcerConjecture29UniformPlayable123Bound/blob/a6da2f485f8e82c10270e96c9628cf4e70d3d6db/lean/proofs/proposition/Solution.lean}{accepted Lean formalization}.
+The \href{https://github.com/lean4human/L4H-20261210-022920-8161-AnholcerConjecture29UniformPlayable123Bound/pull/3}{original PR} links the \href{https://github.com/lean4human/L4H-20261210-022920-8161-AnholcerConjecture29UniformPlayable123Bound/actions/runs/52962694613/attempts/1}{verification run}. Lean and NanoDa checked the disproof accepted by Lean4Human.
+
+\begin{thebibliography}{9}
+\bibitem{anholcer}
+Marcin Anholcer, Bart{\l}omiej Bosek, Grzegorz Gutowski, Micha{\l} Laso{\'n},
+Jakub Przyby{\l}o, Oriol Serra, Micha{\l} Tuczy{\'n}ski, Llu{\'i}s Vena and
+Mariusz Zaj{\k{a}}c.
+\emph{Alon--Tarsi for Hypergraphs}.
+Electronic Journal of Combinatorics 33(3), P3.74, 2026.
+\url{https://arxiv.org/pdf/2501.00157v2}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"No universal allowance for playable edge weightings over fields","abstract":"No single finite edge allowance works for every graph and field in the playable edge-weighting game of Anholcer et al. For any proposed allowance, we choose a complete graph and force all assigned weights into a finite prime field inside an infinite field. Lean 4 verifies the negation of the frozen uniform formulation. A separate argument gives a graph-dependent allowance over every field.","authors":[{"family":"Haobo Ma","orcid":"0009-0008-4944-977X","contribution":"Haobo Ma used Codex through Lean4Human to investigate the conjecture and obtain the counterexample and its Lean verification. Haobo Ma is responsible for the accuracy of the work and corrections."}],"project_contribution":"The Omega Institute contributed the finite-field obstruction, the graph-dependent bound and verification of the exact disproof through its automated research workflow in Lean4Human.","ai_use":"Haobo Ma used Codex (GPT-6) through Lean4Human. Codex selected the topic, checked the original paper and later research, developed the proof, verified the frozen Lean target, and prepared this note using Lean4Human Agent Skills 2.22.3."}
